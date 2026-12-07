@@ -463,7 +463,8 @@ trait Validators
     val profileVersions =
       Set(
         "1.0.8",
-        "1.0.9"
+        "1.0.9",
+        "1.1.0"
       )
 
     val packageVersions =
