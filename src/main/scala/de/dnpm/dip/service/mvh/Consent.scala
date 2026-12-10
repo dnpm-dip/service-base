@@ -300,28 +300,17 @@ object BroadConsent
   extends BroadConsent
 
 
-/*
-  // By validation, the List[BroadConsent] contains at most 1 element
-  // (The signature Metadata.researchConsents: List[BroadConsent] being only retained for backwards compatibility)
-  def permitsResearchUse(consents: List[BroadConsent]): Boolean =
-    consents.headOption.exists(permitsResearchUse)
-
-  def permitsResearchUse(consent: BroadConsent): Boolean =
-    consent.status == BroadConsent.Status.Active &&
-    researchProvisions.exists( 
-      code => consent.provision(code) match {
-        case Some(provision) => provision.isPermitted
-        case None => false
-      }
-    )
-*/
-
   def permitsResearchUse(consents: List[BroadConsent]): Boolean =
     consents.foldLeft(Map.empty[String,Boolean])(
       (acc,consent) => researchProvisions.foldLeft(acc)(
         (acc2,code) => acc2.updatedWith(code){
-          case denied @ Some(false) => denied
-          case _ => consent.provision(code).map(_.isPermitted)
+          // Ensure a 'denied' provision is retained as such if the same 'provision' is permitted subsequently
+          case denied @ Some(false)   => denied 
+
+          // Ensure a 'permitted' provision is not replaced by None if it doesn't occur subsequently
+          case permitted @ Some(true) => consent.provision(code).map(_.isPermitted).orElse(permitted)
+
+          case None                   => consent.provision(code).map(_.isPermitted)
         }
       )
     )
