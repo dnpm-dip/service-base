@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.8](https://github.com/dnpm-dip/service-base/compare/v1.5.7...v1.5.8) (2026-12-10)
+
+
+### Bug Fixes
+
+* Added new Consent profile version 1.1.0 to validation ([#73](https://github.com/dnpm-dip/service-base/issues/73)) ([bc7d196](https://github.com/dnpm-dip/service-base/commit/bc7d19620ed1551b68620691e4f9783846fe1061))
+* Corrected Consent.permitResearchUSe check to ensure permitted provisions are not replaced by None subsequently ([#75](https://github.com/dnpm-dip/service-base/issues/75)) ([1280dfa](https://github.com/dnpm-dip/service-base/commit/1280dfabfa8ce4cd200f4163def031777d19f005))
+
 ## [1.5.7](https://github.com/dnpm-dip/service-base/compare/v1.5.6...v1.5.7) (2026-11-20)
 
 
